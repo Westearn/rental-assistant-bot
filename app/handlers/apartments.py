@@ -290,8 +290,8 @@ async def call_comment(call: CallbackQuery, state: FSMContext):
     await state.set_state(CommentState.comment)
     sent_message = await call.message.edit_text(f"Текущая заметка: {apartment.comment}\n\n"
                                                 "*Введите актуальную заметку:*",
-                                                reply_markup=copy_keyboard("Скопировать текущую заметку", f"{apartment.comment}",
-                                                parse_mode="Markdown"))
+                                                reply_markup=copy_keyboard("Скопировать текущую заметку", f"{apartment.comment}"),
+                                                parse_mode="Markdown")
     
     await state.update_data(msg_to_edit=sent_message.message_id)
 
